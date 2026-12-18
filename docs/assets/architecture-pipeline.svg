@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="OICDIFF Local Browser-First Processing Architecture">
+  <defs>
+    <style>
+      .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      @keyframes flowDash {
+        from { stroke-dashoffset: 20; }
+        to { stroke-dashoffset: 0; }
+      }
+      .pipe {
+        stroke-dasharray: 5 5;
+        animation: flowDash 1s linear infinite;
+      }
+    </style>
+    <filter id="pShadow" x="-8%" y="-8%" width="116%" height="124%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#18181b" flood-opacity="0.06" />
+    </filter>
+    <marker id="pArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f62fe" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="300" rx="18" fill="#f7f5f0" stroke="#dcd7cd" stroke-width="1.5" />
+
+  <!-- Top Security Ribbon -->
+  <rect x="28" y="20" width="1144" height="34" rx="10" fill="#ecfdf5" stroke="#a7f3d0" />
+  <circle cx="48" cy="37" r="4.5" fill="#059669" />
+  <text x="62" y="41" class="font-sans" font-size="12" font-weight="700" fill="#065f46">LOCAL BROWSER SANDBOX</text>
+  <text x="234" y="41" class="font-sans" font-size="12" fill="#047857">All archive unzipping, XML/XSLT parsing, ELK layout, and HTML report generation run inside a Web Worker on your machine.</text>
+
+  <!-- Stage 1 -->
+  <g transform="translate(28, 76)">
+    <rect width="194" height="162" rx="14" fill="#ffffff" stroke="#dcd7cd" filter="url(#pShadow)" />
+    <rect x="0" y="0" width="194" height="6" rx="3" fill="#c74634" />
+    <text x="16" y="30" class="font-mono" font-size="10" font-weight="700" fill="#c74634">01 · INPUT</text>
+    <text x="16" y="52" class="font-sans" font-size="14" font-weight="800" fill="#18181b">OIC Archives</text>
+    <text x="16" y="78" class="font-sans" font-size="11.5" fill="#52525b">• Single IAR / CAR / PAR</text>
+    <text x="16" y="98" class="font-sans" font-size="11.5" fill="#52525b">• Version v1 vs v2</text>
+    <text x="16" y="118" class="font-sans" font-size="11.5" fill="#52525b">• DEV vs TEST vs PROD</text>
+    <text x="16" y="138" class="font-sans" font-size="11.5" fill="#52525b">• Optional OIC REST API</text>
+  </g>
+
+  <line x1="222" y1="157" x2="256" y2="157" stroke="#0f62fe" stroke-width="2.2" class="pipe" marker-end="url(#pArr)" />
+
+  <!-- Stage 2 -->
+  <g transform="translate(260, 76)">
+    <rect width="198" height="162" rx="14" fill="#ffffff" stroke="#dcd7cd" filter="url(#pShadow)" />
+    <rect x="0" y="0" width="198" height="6" rx="3" fill="#059669" />
+    <text x="16" y="30" class="font-mono" font-size="10" font-weight="700" fill="#059669">02 · SECURITY GUARD</text>
+    <text x="16" y="52" class="font-sans" font-size="14" font-weight="800" fill="#18181b">Safe Extraction</text>
+    <text x="16" y="78" class="font-sans" font-size="11.5" fill="#52525b">• Zip-Slip path blocking</text>
+    <text x="16" y="98" class="font-sans" font-size="11.5" fill="#52525b">• Decompression limits</text>
+    <text x="16" y="118" class="font-sans" font-size="11.5" fill="#52525b">• XXE entity blocking</text>
+    <text x="16" y="138" class="font-sans" font-size="11.5" fill="#52525b">• SHA-256 &amp; Secret scan</text>
+  </g>
+
+  <line x1="458" y1="157" x2="492" y2="157" stroke="#0f62fe" stroke-width="2.2" class="pipe" marker-end="url(#pArr)" />
+
+  <!-- Stage 3 -->
+  <g transform="translate(496, 76)">
+    <rect width="204" height="162" rx="14" fill="#ffffff" stroke="#dcd7cd" filter="url(#pShadow)" />
+    <rect x="0" y="0" width="204" height="6" rx="3" fill="#0284c7" />
+    <text x="16" y="30" class="font-mono" font-size="10" font-weight="700" fill="#0284c7">03 · WEB WORKER</text>
+    <text x="16" y="52" class="font-sans" font-size="14" font-weight="800" fill="#18181b">Format Parsers</text>
+    <text x="16" y="78" class="font-sans" font-size="11.5" fill="#52525b">• Gen3 project.xml &amp; BPEL</text>
+    <text x="16" y="98" class="font-sans" font-size="11.5" fill="#52525b">• Static XSLT / XPath AST</text>
+    <text x="16" y="118" class="font-sans" font-size="11.5" fill="#52525b">• JCA, WSDL, XSD, JSON</text>
+    <text x="16" y="138" class="font-sans" font-size="11.5" fill="#52525b">• Connections, DVMs, JS</text>
+  </g>
+
+  <line x1="700" y1="157" x2="734" y2="157" stroke="#0f62fe" stroke-width="2.2" class="pipe" marker-end="url(#pArr)" />
+
+  <!-- Stage 4 -->
+  <g transform="translate(738, 76)">
+    <rect width="204" height="162" rx="14" fill="#ffffff" stroke="#dcd7cd" filter="url(#pShadow)" />
+    <rect x="0" y="0" width="204" height="6" rx="3" fill="#d97706" />
+    <text x="16" y="30" class="font-mono" font-size="10" font-weight="700" fill="#d97706">04 · ENGINE</text>
+    <text x="16" y="52" class="font-sans" font-size="14" font-weight="800" fill="#18181b">Semantic Diff</text>
+    <text x="16" y="78" class="font-sans" font-size="11.5" fill="#52525b">• Configurable noise filter</text>
+    <text x="16" y="98" class="font-sans" font-size="11.5" fill="#52525b">• Rename &amp; move matching</text>
+    <text x="16" y="118" class="font-sans" font-size="11.5" fill="#52525b">• Impact &amp; risk rules</text>
+    <text x="16" y="138" class="font-sans" font-size="11.5" fill="#52525b">• Dependency blast radius</text>
+  </g>
+
+  <line x1="942" y1="157" x2="976" y2="157" stroke="#0f62fe" stroke-width="2.2" class="pipe" marker-end="url(#pArr)" />
+
+  <!-- Stage 5 -->
+  <g transform="translate(980, 76)">
+    <rect width="192" height="162" rx="14" fill="#ffffff" stroke="#dcd7cd" filter="url(#pShadow)" />
+    <rect x="0" y="0" width="192" height="6" rx="3" fill="#0f62fe" />
+    <text x="16" y="30" class="font-mono" font-size="10" font-weight="700" fill="#0f62fe">05 · WORKSPACE</text>
+    <text x="16" y="52" class="font-sans" font-size="14" font-weight="800" fill="#18181b">UI &amp; Reports</text>
+    <text x="16" y="78" class="font-sans" font-size="11.5" fill="#52525b">• ELK + React Flow canvas</text>
+    <text x="16" y="98" class="font-sans" font-size="11.5" fill="#52525b">• Offline HTML report</text>
+    <text x="16" y="118" class="font-sans" font-size="11.5" fill="#52525b">• PDF, Excel, CSV, JSON</text>
+    <text x="16" y="138" class="font-sans" font-size="11.5" fill="#52525b">• SVG &amp; 2x PNG exports</text>
+  </g>
+
+  <!-- Footer Note -->
+  <text x="600" y="274" text-anchor="middle" class="font-sans" font-size="12" fill="#71717a">Zero backend database · Zero mandatory API keys · Untrusted archive JS and XSLT are never executed</text>
+</svg>

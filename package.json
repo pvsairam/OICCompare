@@ -1,0 +1,36 @@
+{
+  "name": "oicdiff",
+  "private": true,
+  "version": "1.0.0",
+  "description": "OICDIFF: Visual Explorer, Semantic Diff Engine, and Report Generator for Oracle Integration Cloud",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "diff": "^9.0.0",
+    "elkjs": "^0.12.2",
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.4",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/diff": "^8.0.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.0"
+  }
+}
