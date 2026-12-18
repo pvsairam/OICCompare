@@ -101,4 +101,23 @@ describe('Workflow Graph Splicing, Environment Drift & PAR Package Support', () 
     const flowB = parsed.integrations.find((i) => i.code === 'PKG_INT_B');
     expect(flowB?.childIntegrations).toContain('PKG_INT_A');
   });
+
+  it('assigns unique diff IDs so sequential Diff 1..N stepping never collides on shifted before/after activity IDs', async () => {
+    const sc = DEMO_SCENARIOS[0];
+    const before = await parseOicArchive(sc.buildBefore(), sc.beforeFilename);
+    const after = await parseOicArchive(sc.buildAfter(), sc.afterFilename);
+    const cmp = compareParsedArchives(before, after, DEFAULT_COMPARISON_RULES);
+
+    const changed = cmp.integrationComparisons[0].activityDiffs.filter(
+      (d) => d.status !== 'unchanged'
+    );
+    expect(changed.length).toBeGreaterThan(10);
+
+    // Every changed ActivityDiffItem must have a globally unique id so Next/Prev Diff never skips or bounces
+    const uniqueIds = new Set(changed.map((d) => d.id));
+    expect(uniqueIds.size).toBe(changed.length);
+    for (let i = 0; i < changed.length; i++) {
+      expect(changed.findIndex((d) => d.id === changed[i].id)).toBe(i);
+    }
+  });
 });

@@ -569,6 +569,7 @@ interface FlowComparisonCanvasProps {
   integration?: CanonicalIntegration;
   comparison?: IntegrationComparisonResult;
   selectedActivityId: string | null;
+  selectedDiffId?: string | null;
   onSelectActivity: (activity: CanonicalActivity, diffItem?: WorkflowGraphNode['diffItem']) => void;
 }
 
@@ -577,6 +578,7 @@ export const FlowComparisonCanvas: React.FC<FlowComparisonCanvasProps> = ({
   integration,
   comparison,
   selectedActivityId,
+  selectedDiffId,
   onSelectActivity,
 }) => {
   const [visualMode, setVisualMode] = useState<VisualComparisonMode>(
@@ -603,6 +605,7 @@ export const FlowComparisonCanvas: React.FC<FlowComparisonCanvasProps> = ({
   const [diffCursor, setDiffCursor] = useState(-1);
   const [activeDiffBeforeId, setActiveDiffBeforeId] = useState<string | null>(null);
   const [activeDiffAfterId, setActiveDiffAfterId] = useState<string | null>(null);
+  const internalSelectionRef = useRef<string | null>(null);
 
   // ============================================================================
   // 2. OVERLAY BLEND STATE (0 = Old Flow, 1 = New Flow)
@@ -774,7 +777,10 @@ export const FlowComparisonCanvas: React.FC<FlowComparisonCanvasProps> = ({
       setCenterAfterNodeId(afterId);
 
       const act = diff.after || diff.before;
-      if (act) onSelectActivity(act, diff);
+      if (act) {
+        internalSelectionRef.current = `${act.id}::${diff.id}`;
+        onSelectActivity(act, diff);
+      }
     },
     [allOrderedDiffs, visualMode, onSelectActivity]
   );
@@ -849,31 +855,50 @@ export const FlowComparisonCanvas: React.FC<FlowComparisonCanvasProps> = ({
     if (firstId) {
       setCenterAfterNodeId(firstId);
       const found = primaryModel.nodes.find((n) => n.id === firstId);
-      if (found) onSelectActivity(found.activity, found.diffItem);
+      if (found) {
+        internalSelectionRef.current = `${found.activity.id}::${found.diffItem?.id ?? ''}`;
+        onSelectActivity(found.activity, found.diffItem);
+      }
     }
   }, [visualMode, walkthroughIdx, activeWalkthroughWave?.nodeIds[0]]);
 
-  // Sync external selection from Left Rail click
+  // Sync external selection ONLY when triggered outside the canvas (Left Rail / Summary)
   useEffect(() => {
     if (!selectedActivityId) return;
+    if (visualMode === 'replay') return;
+
+    const sig = `${selectedActivityId}::${selectedDiffId ?? ''}`;
+    if (internalSelectionRef.current === sig) {
+      internalSelectionRef.current = null;
+      return;
+    }
+
     if (comparison) {
-      const diff = comparison.activityDiffs.find(
-        (d) => d.after?.id === selectedActivityId || d.before?.id === selectedActivityId
-      );
+      // Match strictly by unique diff.id first, then after.id, and only fall back to before.id
+      // (prevents before/after sequential ID collisions like act_18 in before vs act_18 in after!)
+      const diff =
+        (selectedDiffId
+          ? comparison.activityDiffs.find((d) => d.id === selectedDiffId)
+          : undefined) ||
+        comparison.activityDiffs.find((d) => d.after?.id === selectedActivityId) ||
+        comparison.activityDiffs.find((d) => d.before?.id === selectedActivityId);
+
       const bId = diff?.before?.id ?? null;
       const aId =
         diff?.status === 'removed' && visualMode !== 'split' && diff.before
           ? `removed_${diff.before.id}`
           : diff?.after?.id ?? selectedActivityId;
+
       setSelectedBeforeId(bId);
       setSelectedAfterId(aId);
       if (diff && diff.status !== 'unchanged') {
         setActiveDiffBeforeId(bId);
         setActiveDiffAfterId(aId);
-        const idx = allOrderedDiffs.findIndex(
-          (d) => (d.after && d.after.id === diff.after?.id) || (d.before && d.before.id === diff.before?.id)
-        );
+        const idx = allOrderedDiffs.findIndex((d) => d.id === diff.id);
         if (idx >= 0) setDiffCursor(idx);
+      } else {
+        setActiveDiffBeforeId(null);
+        setActiveDiffAfterId(null);
       }
       setCenterBeforeNodeId(bId);
       setCenterAfterNodeId(aId);
@@ -881,7 +906,7 @@ export const FlowComparisonCanvas: React.FC<FlowComparisonCanvasProps> = ({
       setSelectedAfterId(selectedActivityId);
       setCenterAfterNodeId(selectedActivityId);
     }
-  }, [selectedActivityId, visualMode, comparison]);
+  }, [selectedActivityId, selectedDiffId, visualMode, comparison, allOrderedDiffs]);
 
   const handleNodeSelect = useCallback(
     (gn: WorkflowGraphNode, paneSide?: 'before' | 'after') => {
@@ -892,6 +917,7 @@ export const FlowComparisonCanvas: React.FC<FlowComparisonCanvasProps> = ({
           setWalkthroughPlaying(false);
           setWalkthroughIdx(waveIdx);
         }
+        internalSelectionRef.current = `${gn.activity.id}::${gn.diffItem?.id ?? ''}`;
         onSelectActivity(gn.activity, gn.diffItem);
         return;
       }
@@ -910,15 +936,18 @@ export const FlowComparisonCanvas: React.FC<FlowComparisonCanvasProps> = ({
       if (gn.diffStatus !== 'unchanged') {
         setActiveDiffBeforeId(bId);
         setActiveDiffAfterId(aId);
-        // Keep Diff Jumper cursor in sync if user directly clicks a changed node
-        const matchingIdx = allOrderedDiffs.findIndex(
-          (d) => (d.after && d.after.id === aId) || (d.before && d.before.id === bId)
-        );
+        // Match strictly by unique diff.id so shifted before/after IDs never collide
+        const matchingIdx = gn.diffItem
+          ? allOrderedDiffs.findIndex((d) => d.id === gn.diffItem!.id)
+          : allOrderedDiffs.findIndex(
+              (d) => (aId && d.after?.id === aId) || (bId && d.before?.id === bId)
+            );
         if (matchingIdx >= 0) setDiffCursor(matchingIdx);
       } else {
         setActiveDiffBeforeId(null);
         setActiveDiffAfterId(null);
       }
+      internalSelectionRef.current = `${gn.activity.id}::${gn.diffItem?.id ?? ''}`;
       onSelectActivity(gn.activity, gn.diffItem);
     },
     [visualMode, walkthroughWaves, onSelectActivity, allOrderedDiffs]

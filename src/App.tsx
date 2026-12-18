@@ -282,9 +282,9 @@ export function App() {
         activeIntegrationComparison?.after?.flatActivities.find((a) => a.id === activityId) ||
         activeIntegrationComparison?.before?.flatActivities.find((a) => a.id === activityId) ||
         activeSingleIntegration?.flatActivities.find((a) => a.id === activityId);
-      const targetDiff = activeIntegrationComparison?.activityDiffs.find(
-        (d) => d.after?.id === activityId || d.before?.id === activityId
-      );
+      const targetDiff =
+        activeIntegrationComparison?.activityDiffs.find((d) => d.after?.id === activityId) ||
+        activeIntegrationComparison?.activityDiffs.find((d) => d.before?.id === activityId);
       if (targetAct) {
         setSelectedActivity(targetAct);
         setSelectedDiffItem(targetDiff);
@@ -727,9 +727,9 @@ export function App() {
                   })
                 ) : (
                   (activeSingleIntegration?.flatActivities ?? []).map((act) => {
-                    const diff = activeIntegrationComparison?.activityDiffs.find(
-                      (d) => d.after?.id === act.id || d.before?.id === act.id
-                    );
+                    const diff =
+                      activeIntegrationComparison?.activityDiffs.find((d) => d.after?.id === act.id) ||
+                      activeIntegrationComparison?.activityDiffs.find((d) => d.before?.id === act.id);
                     const isSelected = selectedActivity?.id === act.id;
                     return (
                       <button
@@ -788,6 +788,7 @@ export function App() {
                 integration={activeSingleIntegration}
                 comparison={activeIntegrationComparison}
                 selectedActivityId={selectedActivity?.id ?? null}
+                selectedDiffId={selectedDiffItem?.id ?? null}
                 onSelectActivity={handleSelectActivity}
               />
             )}
