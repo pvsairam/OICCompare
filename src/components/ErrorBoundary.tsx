@@ -35,7 +35,7 @@ export class ErrorBoundary extends React.Component<
               onClick={() => window.location.reload()}
               className="px-4 py-2 rounded-full text-[13px] font-semibold bg-[var(--ink-primary)] text-[var(--ink-inverse)] cursor-pointer hover:opacity-90"
             >
-              Reload OICDIFF
+              Reload OIC Compare
             </button>
           </div>
         </div>

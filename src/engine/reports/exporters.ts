@@ -1,5 +1,5 @@
 /**
- * Multi-Format Export Suite for OICDIFF
+ * Multi-Format Export Suite for OIC Compare
  * Generates crisp vector SVG diagrams, PNGs, Markdown Technical Specs,
  * CSV Findings & Mapping tables, Excel SpreadsheetML workbooks, and JSON evidence bundles.
  * Zero heavy dependencies. Strict redaction & XML/HTML escaping.
@@ -135,7 +135,7 @@ export function exportComparisonToMarkdown(
 ): string {
   const r = (s?: string) => redactText(s ?? '', redactionMode);
   const lines: string[] = [
-    `# OICDIFF Technical Comparison & Migration Report`,
+    `# OIC Compare Technical Comparison & Migration Report`,
     ``,
     `- **Generated:** ${comparison.comparedAt}`,
     `- **Verdict:** \`${comparison.verdict.toUpperCase()}\`: ${comparison.verdictExplanation}`,

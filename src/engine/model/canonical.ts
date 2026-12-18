@@ -1,5 +1,5 @@
 /**
- * OICDIFF Canonical Integration Representation (CIR)
+ * OIC Compare Canonical Integration Representation (CIR)
  * Framework-independent data model representing Oracle Integration Cloud
  * Gen3 and Gen2 archives (IAR, CAR, PAR) with full source traceability.
  */

@@ -1,5 +1,5 @@
 /**
- * OICDIFF Security, Archive Bomb Protection, Hashing & Redaction Module
+ * OIC Compare Security, Archive Bomb Protection, Hashing & Redaction Module
  * Ensures 100% safe local parsing of untrusted enterprise OIC archives.
  */
 

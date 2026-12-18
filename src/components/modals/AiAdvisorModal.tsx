@@ -90,7 +90,7 @@ export const AiAdvisorModal: React.FC<Props> = ({
           <div className="p-3 bg-[var(--bg-subtle)] border border-[var(--border-hairline)] flex items-start gap-2 text-[11.5px] text-[var(--ink-secondary)]">
             <ShieldCheck size={15} className="text-[var(--diff-added)] shrink-0 mt-0.5" />
             <span>
-              OICDIFF operates 100% without AI. This optional tool sends{' '}
+              OIC Compare operates 100% without AI. This optional tool sends{' '}
               <strong>only the redacted deterministic findings JSON shown below</strong>: never
               your raw `.iar`/`.car` archive or XML source files.
             </span>

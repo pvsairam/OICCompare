@@ -99,7 +99,7 @@ export const PublicLaunchStage: React.FC<Props> = ({
             </svg>
           </div>
           <span className="font-display text-[15px] font-semibold tracking-[-0.025em]">
-            OICDIFF
+            OIC Compare
           </span>
         </div>
 
@@ -502,7 +502,7 @@ export const PublicLaunchStage: React.FC<Props> = ({
       </main>
 
       <footer className="relative z-10 border-t border-[var(--border-subtle)] px-6 md:px-12 py-4 flex flex-wrap items-center justify-between gap-3 text-[12px] text-[var(--ink-muted)]">
-        <span>OICDIFF · Local browser-first compare tool for Oracle Integration Cloud</span>
+        <span>OIC Compare · Local browser-first compare tool for Oracle Integration Cloud</span>
         <div className="flex items-center gap-4">
           <span>Supports .iar, .car, and .par archives</span>
           <a

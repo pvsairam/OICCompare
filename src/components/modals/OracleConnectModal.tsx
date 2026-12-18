@@ -123,7 +123,7 @@ export const OracleConnectModal: React.FC<Props> = ({
           <div className="p-3 border border-[var(--border-hairline)] bg-[var(--bg-subtle)] text-[11.5px] text-[var(--ink-secondary)]">
             Uses official Oracle Integration 3 REST APIs (<code>/ic/api/integration/v1/integrations</code> &amp;{' '}
             <code>/projects</code>) strictly for read-only metadata listing and archive export. No
-            write, deploy, activate, or delete calls exist in OICDIFF. Tokens remain in memory only.
+            write, deploy, activate, or delete calls exist in OIC Compare. Tokens remain in memory only.
           </div>
 
           <div className="grid grid-cols-3 gap-3">

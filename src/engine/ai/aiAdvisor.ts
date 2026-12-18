@@ -1,6 +1,6 @@
 /**
  * Optional, Strictly Opt-In AI Enhancement Layer
- * - Zero requirement for an AI API key: 100% of OICDIFF works deterministically offline.
+ * - Zero requirement for an AI API key: 100% of OIC Compare works deterministically offline.
  * - NEVER sends raw customer archive files or unredacted XML.
  * - Consumes ONLY verified, redacted deterministic comparison evidence JSON.
  * - Requires explicit user consent after inspecting the exact outgoing payload.
@@ -60,7 +60,7 @@ export async function requestAiReleaseNarrative(
 ): Promise<string> {
   const systemPrompt =
     'You are a Principal Oracle Integration Cloud Architect. Summarize ONLY the verified deterministic comparison findings supplied in JSON. Never invent changes not present in the evidence. Clearly state assumptions.';
-  const userPrompt = `Task: Produce a concise ${promptFocus} based strictly on these verified OICDIFF findings:\n\n${JSON.stringify(payload, null, 2)}`;
+  const userPrompt = `Task: Produce a concise ${promptFocus} based strictly on these verified OIC Compare findings:\n\n${JSON.stringify(payload, null, 2)}`;
 
   const res = await fetch(config.endpointUrl, {
     method: 'POST',

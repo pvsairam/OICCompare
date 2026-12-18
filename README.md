@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./docs/assets/hero-banner.svg" alt="OICDIFF: Visual Explorer and Semantic Diff Tool for Oracle Integration Cloud" width="100%" />
+  <img src="./docs/assets/hero-banner.svg" alt="OIC Compare: Visual Explorer and Semantic Diff Tool for Oracle Integration Cloud" width="100%" />
 </div>
 
 <p align="center">
@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick Start</a> •
-  <a href="#how-to-use-oicdiff">How to Use</a> •
+  <a href="#how-to-use-oic-compare">How to Use</a> •
   <a href="#visual-comparison-and-walkthrough">Visual Flow &amp; Walkthrough</a> •
   <a href="#reports-and-exports">Offline Reports</a> •
   <a href="#architecture">Architecture</a> •
@@ -18,13 +18,13 @@
 
 ---
 
-## What is OICDIFF?
+## What is OIC Compare?
 
-**OICDIFF** is a local-first web application built for Oracle Integration Cloud developers, architects, and release managers.
+**OIC Compare** is a local-first web application built for Oracle Integration Cloud developers, architects, and release managers.
 
 When you export an `.iar`, `.car`, or `.par` file from Oracle Integration Cloud, it is a nested ZIP archive containing dozens of XML, XSLT, JCA, WSDL, XSD, DVM, JSON, and properties files. Reviewing what changed between two versions or between DEV, TEST, and PROD normally requires either logging into multiple Oracle consoles or manually digging through raw XML files filled with generated IDs and export timestamps.
 
-OICDIFF solves that problem in one place:
+OIC Compare solves that problem in one place:
 
 - **Open a single archive** to inspect the complete integration flow, connections, mappings, schemas, lookups, business identifiers, and source files without needing access to an Oracle environment.
 - **Compare two archives** (IAR vs IAR, CAR vs CAR, PAR vs PAR, version vs version, or environment vs environment) to see real functional changes clearly separated from export noise.
@@ -37,7 +37,7 @@ Everything runs **100% locally in your browser** inside a Web Worker. Customer a
 
 ## Supported OIC Formats and Artifacts
 
-| Format | Scope | What OICDIFF Parses |
+| Format | Scope | What OIC Compare Parses |
 | :--- | :--- | :--- |
 | **`.iar`** | Individual Integration Archive (Gen3 & Gen2) | `PROJECT-INF/project.xml`, `.bpel`, `.xsl` / `.xslt`, `.jca`, `.wsdl`, `.xsd`, JSON schemas, `.dvm`, `.js`, `appinstances/*.xml`, `expr.properties`, `ics_project_attributes.properties`, tracking variables |
 | **`.car`** | OIC Gen3 Project Archive | `project.json`, shared project connections (`connections/*.json`), lookups, schedules, and every nested `.iar` integration inside the project |
@@ -45,19 +45,19 @@ Everything runs **100% locally in your browser** inside a Web Worker. Customer a
 
 ### Deep Extraction Details
 
-OICDIFF reads real Oracle archive structures rather than generic placeholder XML:
+OIC Compare reads real Oracle archive structures rather than generic placeholder XML:
 
 - **Orchestration & Flow Control:** Triggers, Adapter Invokes, XSLT Mappers, Stage File actions (Read, Write, Read in Chunks, Unzip, Encrypt, List), Assign/Stitch variables, Switch conditions (`when` / `otherwise`), For-Each (`<for>` and `<forEach>`) and While loops, Parallel branches, nested Scopes, Fault Handlers (`catch` / `catchAll` / `throw` / `rethrow`), Child Integration calls, JavaScript library calls, Wait, Logger, Notifications, and Reply steps.
 - **Adapter & Endpoint Metadata (`.jca`):** HTTP method (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`), Resource URI, security policy, request/response media types, sample JSON payloads, and Stage File/FTP directory and file expression properties (`expr.properties`).
 - **Business Identifiers:** Tracking variables parsed from `<trackingVariableGroup>` / `<trackingVariable>`.
 - **XSLT & XPath Mappings:** Extracts target fields, source paths, XPath expressions, transformation functions, DVM lookup calls, conditional mappings, defaults, and constants while skipping Oracle UI metadata (`<oracle-xsl-mapper:schema>`) and generated `xml:id` noise.
-- **Honest Limitations:** Every archive entry is tracked. If an archive contains unsupported binary formats or unparsed entries, OICDIFF lists them clearly and never claims two archives are identical when parts could not be analyzed.
+- **Honest Limitations:** Every archive entry is tracked. If an archive contains unsupported binary formats or unparsed entries, OIC Compare lists them clearly and never claims two archives are identical when parts could not be analyzed.
 
 ---
 
 ## Visual Comparison and Walkthrough
 
-OICDIFF separates **finding differences** from **walking through runtime execution** so each tool has one clear job.
+OIC Compare separates **finding differences** from **walking through runtime execution** so each tool has one clear job.
 
 <div align="center">
   <img src="./docs/assets/visual-modes-flow.svg" alt="Difference Finder and Node-by-Node Flow Walkthrough" width="100%" />
@@ -149,14 +149,14 @@ npm test
 
 ---
 
-## How to Use OICDIFF
+## How to Use OIC Compare
 
 ### Scenario A: Compare Two Local OIC Archives (Most Common)
 
-1. Open OICDIFF in your browser.
+1. Open OIC Compare in your browser.
 2. Drop your **Original (v1 / DEV)** `.iar`, `.car`, or `.par` file onto the left dropzone.
 3. Drop your **Updated (v2 / TEST / PROD)** archive onto the right dropzone.
-4. OICDIFF automatically parses both archives in a background Web Worker and opens the **Summary** view.
+4. OIC Compare automatically parses both archives in a background Web Worker and opens the **Summary** view.
 5. Click **View Flow Diagram** to inspect visual differences, click **Next Diff** to step through each change, or click **Download HTML Report** to save an offline review document.
 
 ### Scenario B: Explore a Single Archive
@@ -183,17 +183,17 @@ Click **Rules** in the top bar to control what counts as noise vs a meaningful c
 
 ### Scenario E: Optional Read-Only OIC REST Connector & AI Summary
 
-- **OIC REST API Connector (Optional):** Click the cloud icon in the header to connect read-only to an Oracle Integration Cloud Gen3 instance using official REST endpoints (`GET` only; OICDIFF never deploys, edits, or deletes anything in Oracle).
-- **AI Summary (Optional):** OICDIFF works completely without any AI key. If you choose to enable the optional AI advisor, you can supply your own API key and send only verified, redacted diff evidence to generate release notes or regression test checklists.
+- **OIC REST API Connector (Optional):** Click the cloud icon in the header to connect read-only to an Oracle Integration Cloud Gen3 instance using official REST endpoints (`GET` only; OIC Compare never deploys, edits, or deletes anything in Oracle).
+- **AI Summary (Optional):** OIC Compare works completely without any AI key. If you choose to enable the optional AI advisor, you can supply your own API key and send only verified, redacted diff evidence to generate release notes or regression test checklists.
 
 ---
 
 ## Architecture
 
-OICDIFF uses a clean, modular, browser-first architecture where the core parsing, diffing, dependency, layout, and reporting engine is completely independent of the React UI and runs inside a dedicated Web Worker so large archives never freeze the interface.
+OIC Compare uses a clean, modular, browser-first architecture where the core parsing, diffing, dependency, layout, and reporting engine is completely independent of the React UI and runs inside a dedicated Web Worker so large archives never freeze the interface.
 
 <div align="center">
-  <img src="./docs/assets/architecture-pipeline.svg" alt="OICDIFF Local Browser-First Architecture Pipeline" width="100%" />
+  <img src="./docs/assets/architecture-pipeline.svg" alt="OIC Compare Local Browser-First Architecture Pipeline" width="100%" />
 </div>
 
 ### Comparison Engine Data Flow
@@ -274,7 +274,7 @@ OICCompare/
 
 ## Security and Privacy
 
-Oracle integrations often contain sensitive endpoints, SQL queries, custom business logic, and connection details. OICDIFF treats privacy as an architectural rule:
+Oracle integrations often contain sensitive endpoints, SQL queries, custom business logic, and connection details. OIC Compare treats privacy as an architectural rule:
 
 - **Zero Server Upload by Default:** Every file you drop stays inside browser memory. You can verify this by opening your browser DevTools Network tab while comparing archives or even disconnecting from Wi-Fi after the page loads.
 - **Malicious Archive Protection:** `archiveGuard.ts` blocks Zip-Slip path traversal (`../`), enforces strict file count and uncompressed byte limits against decompression bombs, and rejects XML External Entity (`<!ENTITY>`) payloads.
@@ -286,7 +286,7 @@ Oracle integrations often contain sensitive endpoints, SQL queries, custom busin
 
 ## Deployment Guide
 
-Because OICDIFF compiles to pure static assets (`dist/`) with **no backend database or server runtime**, you can host it almost anywhere in minutes, including behind a corporate firewall or on an air-gapped internal network.
+Because OIC Compare compiles to pure static assets (`dist/`) with **no backend database or server runtime**, you can host it almost anywhere in minutes, including behind a corporate firewall or on an air-gapped internal network.
 
 ```mermaid
 flowchart TD
@@ -329,7 +329,7 @@ flowchart TD
 2. Add a GitHub Actions workflow at `.github/workflows/deploy.yml`:
 
 ```yaml
-name: Deploy OICDIFF to GitHub Pages
+name: Deploy OIC Compare to GitHub Pages
 
 on:
   push:
@@ -387,15 +387,15 @@ CMD ["nginx", "-g", "daemon off;"]
 Build and run locally or on your internal container platform (Kubernetes, OpenShift, OCI Container Instances, ECS):
 
 ```bash
-docker build -t oicdiff:latest .
-docker run -d -p 8080:80 --name oicdiff oicdiff:latest
+docker build -t oic-compare:latest .
+docker run -d -p 8080:80 --name oic-compare oic-compare:latest
 ```
 
 Then open `http://localhost:8080`.
 
 ### Recommended Security Headers for Production Hosting
 
-When deploying behind Nginx, CloudFront, or a reverse proxy, adding a strict Content Security Policy reinforces OICDIFF's zero-exfiltration guarantee:
+When deploying behind Nginx, CloudFront, or a reverse proxy, adding a strict Content Security Policy reinforces OIC Compare's zero-exfiltration guarantee:
 
 ```nginx
 add_header X-Content-Type-Options "nosniff" always;
@@ -433,7 +433,7 @@ The test suite in `tests/` verifies:
 ## Known Limitations
 
 - **Browser CORS for Live OIC Connections:** Connecting directly from a browser to an Oracle Integration Cloud instance requires CORS to be permitted or routed through an authorized internal reverse proxy. Local archive uploads (`.iar`, `.car`, `.par`) never require CORS or network access.
-- **Static XPath Equivalence:** OICDIFF compares XSLT mappings and XPath expressions structurally and textually. It does not claim mathematical proof of semantic equivalence for arbitrary XPath functions when expressions are rewritten differently.
+- **Static XPath Equivalence:** OIC Compare compares XSLT mappings and XPath expressions structurally and textually. It does not claim mathematical proof of semantic equivalence for arbitrary XPath functions when expressions are rewritten differently.
 - **Legacy / Custom Binary Artifacts:** Non-text binary attachments or undocumented proprietary files inside an archive are recorded in the Archive Explorer and flagged transparently as unparsed rather than silently ignored.
 
 ---

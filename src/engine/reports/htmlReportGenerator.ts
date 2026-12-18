@@ -209,7 +209,7 @@ export function generateStandaloneHtmlReport(
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(docTitle)}: OICDIFF Report</title>
+  <title>${escapeHtml(docTitle)}: OIC Compare Report</title>
   <style>
     :root {
       --bg: #f6f5f0;
@@ -303,7 +303,7 @@ export function generateStandaloneHtmlReport(
 <body>
   <div class="page">
     <header class="masthead">
-      <div class="eyebrow">OICDIFF · OFFLINE INTEGRATION INTELLIGENCE DELIVERABLE</div>
+      <div class="eyebrow">OIC COMPARE · OFFLINE INTEGRATION COMPARISON REPORT</div>
       <h1>${escapeHtml(docTitle)}</h1>
       <div class="verdict-bar">
         <strong>VERDICT: ${escapeHtml(comparison.verdict.toUpperCase())}</strong>: ${escapeHtml(comparison.verdictExplanation)}
@@ -322,7 +322,7 @@ export function generateStandaloneHtmlReport(
         <div>
           <strong>ANALYSIS METADATA</strong><br/>
           Generated: ${escapeHtml(comparison.comparedAt)}<br/>
-          Redaction: ${escapeHtml(options.redactionMode)} · Prepared By: ${escapeHtml(options.preparedBy || 'Local OICDIFF Workstation')}
+          Redaction: ${escapeHtml(options.redactionMode)} · Prepared By: ${escapeHtml(options.preparedBy || 'Local OIC Compare Workspace')}
         </div>
       </div>
     </header>

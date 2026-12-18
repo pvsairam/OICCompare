@@ -21,7 +21,7 @@ import { buildUnifiedComparisonGraph } from '../src/engine/graph/workflowGraph';
 import { layoutWorkflowGraph } from '../src/engine/graph/elkLayout';
 import { DEMO_SCENARIOS } from '../src/engine/demo/sampleArchives';
 
-describe('OICDIFF Security, Privacy & Offline Report Verification', () => {
+describe('OIC Compare Security, Privacy & Offline Report Verification', () => {
   it('blocks Zip Slip path traversal entries', () => {
     expect(() => sanitizeArchivePath('../../etc/passwd')).toThrow(ArchiveSecurityError);
     expect(() => sanitizeArchivePath('icspackage/../../../evil.xml')).toThrow(ArchiveSecurityError);
@@ -132,7 +132,7 @@ describe('OICDIFF Security, Privacy & Offline Report Verification', () => {
     const xls = exportComparisonToExcelXml(demoCmp, 'secrets-only');
     const svg = exportGraphToSvg(unified, 'Test Diagram');
 
-    expect(md).toContain('# OICDIFF Technical Comparison');
+    expect(md).toContain('# OIC Compare Technical Comparison');
     expect(csv).toContain('Recommended Tests');
     expect(xls).toContain('<Workbook');
     expect(svg).toContain('<svg');

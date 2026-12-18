@@ -341,7 +341,7 @@ export function App() {
       },
       diagrams
     );
-    const slug = (primary?.code || 'oicdiff').toLowerCase();
+    const slug = (primary?.code || 'oic-compare').toLowerCase();
     triggerFileDownload(html, `${slug}-comparison-report.html`, 'text/html;charset=utf-8');
   }, [comparison, activeIntegrationComparison, redactionMode]);
 
@@ -397,7 +397,7 @@ export function App() {
             >
               <ChevronLeft size={14} />
               <span className="font-display font-semibold text-[var(--ink-primary)] hidden sm:inline">
-                OICDIFF
+                OIC Compare
               </span>
             </button>
 

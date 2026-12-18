@@ -19,7 +19,7 @@ function makeZip(files: Record<string, string | Uint8Array>): Uint8Array {
   return zipSync(input);
 }
 
-describe('OICDIFF Core Parser & Semantic Comparison Engine', () => {
+describe('OIC Compare Core Parser & Semantic Comparison Engine', () => {
   it('parses complex Gen3 IAR archive preserving exact XML execution order', async () => {
     const scenario = DEMO_SCENARIOS[0];
     const parsed = await parseOicArchive(scenario.buildBefore(), scenario.beforeFilename);

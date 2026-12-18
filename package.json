@@ -1,8 +1,8 @@
 {
-  "name": "oicdiff",
+  "name": "oic-compare",
   "private": true,
   "version": "1.0.0",
-  "description": "OICDIFF: Visual Explorer, Semantic Diff Engine, and Report Generator for Oracle Integration Cloud",
+  "description": "OIC Compare: Visual Explorer, Semantic Diff Engine, and Report Generator for Oracle Integration Cloud",
   "type": "module",
   "scripts": {
     "dev": "vite",

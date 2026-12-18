@@ -89,7 +89,7 @@ export const ReportBuilderModal: React.FC<Props> = ({
   const baseSlug = (
     comparison?.integrationComparisons[0]?.code ||
     singleIntegration?.code ||
-    'oicdiff-report'
+    'oic-compare-report'
   ).toLowerCase();
 
   const buildHtmlAndAction = async (mode: 'download' | 'print') => {
